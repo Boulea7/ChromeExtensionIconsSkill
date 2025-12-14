@@ -27,3 +27,14 @@ Thumbs.db
 # Temporary files
 *.tmp
 .cache/
+
+# Local development documentation (not for GitHub)
+AGENTS.md
+CHANGELOG.md
+PUBLISHING_GUIDE.md
+QUICKSTART.md
+TEST_REPORT.md
+HOW_TO_PUBLISH.md
+
+# Keep only README.md and README_EN.md for GitHub
+# Keep skill/SKILL.md and skill/examples/usage.md (required for functionality)
