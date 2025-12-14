@@ -1,0 +1,31 @@
+{
+  "name": "chrome-extension-icons-skill",
+  "version": "1.0.0",
+  "description": "Claude Code skill for Chrome extension icon generation",
+  "private": true,
+  "workspaces": [
+    "skill",
+    "plugin"
+  ],
+  "scripts": {
+    "install:skill": "cd skill && npm install",
+    "install:all": "npm install && npm run install:skill",
+    "test": "bash tests/test-generate.sh",
+    "deploy:skill": "ln -sf \"$(pwd)/skill\" ~/.claude/skills/chrome-extension-icons && cd ~/.claude/skills/chrome-extension-icons && npm install",
+    "deploy:copy": "cp -r skill ~/.claude/skills/chrome-extension-icons && cd ~/.claude/skills/chrome-extension-icons && npm install"
+  },
+  "keywords": [
+    "claude-code",
+    "skill",
+    "chrome-extension",
+    "icons",
+    "iconify",
+    "browser-extension"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

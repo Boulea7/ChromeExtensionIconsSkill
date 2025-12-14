@@ -1,0 +1,34 @@
+{
+  "name": "chrome-extension-icons",
+  "version": "1.0.0",
+  "description": "Automated icon generation for Chrome browser extensions using Iconify and Sharp. Searches 275,000+ free icons, converts to PNG, and updates manifest.json automatically.",
+  "author": {
+    "name": "",
+    "email": ""
+  },
+  "skills": [
+    {
+      "path": "skills/chrome-extension-icons",
+      "enabled": true
+    }
+  ],
+  "keywords": [
+    "chrome",
+    "extension",
+    "icons",
+    "browser",
+    "manifest",
+    "iconify",
+    "png",
+    "svg"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "homepage": "",
+  "engines": {
+    "claude-code": ">=1.0.0"
+  }
+}
