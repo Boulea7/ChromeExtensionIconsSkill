@@ -7,7 +7,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Test output
+# Test output and test files
+tests/
 test-output/
 test-output-*/
 test-comprehensive/

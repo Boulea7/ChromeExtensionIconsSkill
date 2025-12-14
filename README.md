@@ -10,11 +10,11 @@
 [![Icons](https://img.shields.io/badge/icons-275%2C000%2B-orange?style=flat-square)](https://iconify.design/)
 [![Stars](https://img.shields.io/github/stars/Boulea7/ChromeExtensionIconsSkill?style=flat-square)](https://github.com/Boulea7/ChromeExtensionIconsSkill/stargazers)
 
-一个强大的命令行工具，让 Chrome 扩展图标生成变得简单。从 Iconify 的 **275,000+** 免费图标库中搜索，自动生成 Chrome 要求的 **4 种尺寸** PNG 图标，并自动更新 `manifest.json` 配置。
+一个强大的工具，让 Chrome 扩展图标生成变得简单。从 Iconify 的 **275,000+** 免费图标库中搜索，自动生成 Chrome 要求的 **4 种尺寸** PNG 图标，并自动更新 `manifest.json` 配置。
 
 [English](./README_EN.md) | 简体中文
 
-[快速开始](#-快速开始) • [功能特性](#-功能特性) • [使用文档](#-使用文档) • [示例](#-使用示例) • [常见问题](#-常见问题)
+[快速开始](#-快速开始) • [功能特性](#-功能特性) • [使用文档](#-使用文档) • [常见问题](#-常见问题)
 
 </div>
 
@@ -118,6 +118,246 @@ node skill/scripts/generate-icons.js generate --icon "mdi:calendar" --output "./
 
 ---
 
+## 🚀 快速开始
+
+### 方式一：作为 Claude Code Skill 使用 ⭐ 推荐
+
+如果你使用 **Claude Code**，可以将本工具安装为 Skill，通过自然语言对话使用。
+
+#### 📦 安装 Skill
+
+**步骤 1：克隆仓库**
+
+```bash
+git clone https://github.com/Boulea7/ChromeExtensionIconsSkill.git
+cd ChromeExtensionIconsSkill
+```
+
+**步骤 2：部署 Skill**
+
+选择以下任一方式：
+
+<details>
+<summary><b>选项 A：个人 Skill（仅你自己使用）</b></summary>
+
+```bash
+# 创建个人 Skill 目录
+mkdir -p ~/.claude/skills/chrome-extension-icons
+
+# 复制 Skill 文件
+cp -r skill/* ~/.claude/skills/chrome-extension-icons/
+
+# 安装依赖
+cd ~/.claude/skills/chrome-extension-icons
+npm install
+```
+
+**验证安装**：
+```bash
+ls ~/.claude/skills/chrome-extension-icons/SKILL.md
+# 应显示：SKILL.md 文件路径
+```
+
+</details>
+
+<details>
+<summary><b>选项 B：符号链接（推荐开发者）</b></summary>
+
+```bash
+# 使用符号链接，便于后续更新
+ln -s "$(pwd)/skill" ~/.claude/skills/chrome-extension-icons
+
+# 安装依赖
+cd ~/.claude/skills/chrome-extension-icons
+npm install
+```
+
+**优点**：修改源代码后无需重新复制
+
+</details>
+
+<details>
+<summary><b>选项 C：项目 Skill（团队共享）</b></summary>
+
+如果你想让团队成员也能使用：
+
+```bash
+# 在你的扩展项目根目录
+mkdir -p .claude/skills/chrome-extension-icons
+cp -r /path/to/ChromeExtensionIconsSkill/skill/* .claude/skills/chrome-extension-icons/
+
+# 提交到 Git
+git add .claude/skills/
+git commit -m "Add chrome-extension-icons Skill"
+git push
+
+# 团队成员 pull 后自动可用
+```
+
+</details>
+
+**步骤 3：验证 Skill 可用**
+
+在 Claude Code 中询问：
+```
+我需要为 Chrome 扩展生成一个日历图标
+```
+
+Claude 应该自动使用此 Skill 帮你搜索、生成图标。
+
+#### 🎯 如何使用 Skill
+
+**完全自然语言交互**，无需记忆命令：
+
+```
+"我想为我的书签管理扩展添加一个书签图标"
+"生成一个音乐图标，颜色用 #ba3329"
+"帮我把 company-logo.svg 转换成 Chrome 扩展图标"
+"我有 3 个扩展项目需要批量生成图标"
+```
+
+Claude 会自动：
+1. 🔍 搜索相关图标
+2. 📋 展示最佳匹配和预览链接
+3. 💬 询问你的确认
+4. 🎨 生成 4 种尺寸的 PNG
+5. 📝 更新 manifest.json
+6. ✅ 报告完成情况和备选方案
+
+#### ⚙️ Skill 触发条件
+
+Skill 会在以下情况自动激活：
+- 提到 "extension icon"（扩展图标）
+- 提到 "browser extension icon"（浏览器扩展图标）
+- 提到 "chrome icon"（Chrome 图标）
+- 提到 "add icon to extension"（为扩展添加图标）
+- 提到 "manifest.json icon setup"（manifest 图标配置）
+
+#### 🔧 系统要求
+
+- **Claude Code** - [下载安装](https://code.claude.com/)
+- **Node.js** >= 18.17.0
+- **Sharp 依赖**：部分系统需要先安装 libvips
+
+<details>
+<summary><b>Sharp 安装问题？点击查看解决方案</b></summary>
+
+**macOS**:
+```bash
+brew install vips
+cd ~/.claude/skills/chrome-extension-icons && npm install
+```
+
+**Ubuntu/Debian**:
+```bash
+sudo apt-get install libvips-dev
+cd ~/.claude/skills/chrome-extension-icons && npm install
+```
+
+**Windows**:
+```bash
+npm install --global windows-build-tools
+cd ~/.claude/skills/chrome-extension-icons && npm install
+```
+
+</details>
+
+---
+
+### 方式二：直接使用命令行工具
+
+如果你不使用 Claude Code，也可以直接运行脚本。
+
+#### 📦 安装
+
+```bash
+# 1. 克隆仓库
+git clone https://github.com/Boulea7/ChromeExtensionIconsSkill.git
+cd ChromeExtensionIconsSkill
+
+# 2. 安装依赖
+cd skill
+npm install
+
+# 3. 测试运行
+node scripts/generate-icons.js search "star"
+```
+
+#### 🎯 基础用法
+
+<details>
+<summary><b>1. 搜索图标</b></summary>
+
+```bash
+node skill/scripts/generate-icons.js search "calendar"
+```
+
+返回匹配的图标列表和预览链接。
+
+</details>
+
+<details>
+<summary><b>2. 生成图标</b></summary>
+
+```bash
+node skill/scripts/generate-icons.js generate \
+  --icon "mdi:calendar" \
+  --output "./icons" \
+  --manifest "./manifest.json"
+```
+
+自动生成 4 个尺寸并更新配置。
+
+</details>
+
+<details>
+<summary><b>3. 自定义颜色</b></summary>
+
+```bash
+node skill/scripts/generate-icons.js generate \
+  --icon "mdi:home" \
+  --color "#ba3329"
+```
+
+</details>
+
+<details>
+<summary><b>4. 转换本地 SVG</b></summary>
+
+```bash
+node skill/scripts/generate-icons.js convert \
+  --input "./my-logo.svg" \
+  --output "./icons"
+```
+
+</details>
+
+<details>
+<summary><b>5. 批量处理</b></summary>
+
+创建 `batch-config.json`：
+```json
+{
+  "projects": [
+    {
+      "name": "项目A",
+      "icon": "mdi:calendar",
+      "output": "./projectA/icons",
+      "manifest": "./projectA/manifest.json"
+    }
+  ]
+}
+```
+
+运行：
+```bash
+node skill/scripts/generate-icons.js batch --config batch-config.json
+```
+
+</details>
+
+---
+
 ## 📸 效果演示
 
 ### 搜索图标
@@ -178,65 +418,9 @@ $ node skill/scripts/generate-icons.js generate --icon "mdi:calendar" --output "
 
 ---
 
-## 🚀 快速开始
-
-### 系统要求
-
-- **Node.js** >= 18.17.0 ([下载](https://nodejs.org/))
-- **包管理器**: npm、yarn、pnpm 或 bun 任选其一
-
-### 安装步骤
-
-```bash
-# 1. 克隆仓库
-git clone https://github.com/Boulea7/ChromeExtensionIconsSkill.git
-cd ChromeExtensionIconsSkill
-
-# 2. 安装依赖
-cd skill
-npm install
-
-# 3. 测试运行
-node scripts/generate-icons.js search "star"
-```
-
-### 5 分钟上手教程
-
-#### 1️⃣ 搜索你想要的图标
-
-```bash
-node skill/scripts/generate-icons.js search "calendar"
-```
-
-从搜索结果中选择一个图标 ID（如 `mdi:calendar`）
-
-#### 2️⃣ 生成图标
-
-```bash
-node skill/scripts/generate-icons.js generate \
-  --icon "mdi:calendar" \
-  --output "./icons" \
-  --manifest "./manifest.json"
-```
-
-#### 3️⃣ 检查结果
-
-```bash
-ls -lh icons/          # 查看生成的 4 个 PNG 文件
-cat manifest.json      # 查看自动更新的配置
-```
-
-#### 4️⃣ 在扩展中使用
-
-1. 将 `icons/` 文件夹复制到你的扩展项目
-2. 确保 `manifest.json` 包含正确的 icons 配置
-3. 加载扩展到 Chrome：`chrome://extensions/` → 开发者模式 → 加载已解压的扩展程序
-
----
-
 ## 📖 使用文档
 
-### 基础命令
+### 命令参数详解
 
 <details>
 <summary><b>search - 搜索图标</b></summary>
@@ -267,7 +451,7 @@ node skill/scripts/generate-icons.js generate [选项]
 ```
 
 **必需参数**:
-- `--icon <id>` - Iconify 图标 ID（格式：`prefix:name`）
+- `--icon <id>` - Iconify 图标 ID（格式：`prefix:name`，如 `mdi:home`）
 
 **可选参数**:
 - `--output <目录>` - 输出目录（默认：`./icons`）
@@ -361,14 +545,6 @@ node skill/scripts/generate-icons.js batch --config <配置文件>
 
 **示例**:
 ```bash
-# 创建配置文件
-cat > batch-config.json << 'EOF'
-{
-  "projects": [...]
-}
-EOF
-
-# 批量生成
 node skill/scripts/generate-icons.js batch --config batch-config.json
 ```
 
@@ -458,8 +634,6 @@ node skill/scripts/generate-icons.js batch --config my-extensions.json
 
 ## 📊 性能表现
 
-基于完整测试（32 个测试用例，100% 通过率）：
-
 <table>
 <tr>
 <th>指标</th>
@@ -478,7 +652,7 @@ node skill/scripts/generate-icons.js batch --config my-extensions.json
 </tr>
 <tr>
 <td>📦 批量 4 项目</td>
-<td>2.26 秒</td>
+<td>~2.3 秒</td>
 <td>🚀 极优</td>
 </tr>
 <tr>
@@ -545,10 +719,11 @@ Chrome 扩展对图标有严格要求，本工具自动满足所有规范：
 
 ### ✅ 推荐做法
 
-1. **先预览再生成**: 使用 `search` 命令查看图标样式
-2. **选择简单图标**: 扁平化设计在小尺寸下显示更清晰
+1. **先预览再生成**: 使用 `search` 命令查看图标样式，点击预览链接确认
+2. **选择简单图标**: 扁平化设计在小尺寸（16x16）下显示更清晰
 3. **使用品牌色**: 单色图标配合 `--color` 参数效果最佳
 4. **批量处理**: 多个项目用 batch 模式节省时间
+5. **保持文件小**: 生成的 PNG 总大小应 < 100 KB
 
 ### ⚠️ 注意事项
 
@@ -587,6 +762,32 @@ cd skill && npm install
 </details>
 
 <details>
+<summary><b>Q: Claude Code 没有使用我的 Skill？</b></summary>
+
+**原因 1**：Skill 未正确安装
+
+验证方法：
+```bash
+ls ~/.claude/skills/chrome-extension-icons/SKILL.md
+```
+
+**原因 2**：触发短语不匹配
+
+确保你的描述包含关键词：
+- "扩展图标" 或 "extension icon"
+- "Chrome 图标" 或 "chrome icon"
+- "浏览器扩展" 或 "browser extension"
+
+**原因 3**：依赖未安装
+
+```bash
+cd ~/.claude/skills/chrome-extension-icons
+npm install
+```
+
+</details>
+
+<details>
 <summary><b>Q: API 请求失败或超时？</b></summary>
 
 **原因**: 网络问题或 Iconify API 暂时不可用
@@ -614,6 +815,7 @@ node skill/scripts/generate-icons.js search "date"
 - Font Awesome: `fa:*`
 - Heroicons: `heroicons:*`
 - Carbon: `carbon:*`
+- Lucide: `lucide:*`
 
 **方案 3**: 使用自己的 SVG
 ```bash
@@ -629,9 +831,9 @@ node skill/scripts/generate-icons.js convert --input "./my-design.svg"
 # 使用 --color 参数，支持 3 位或 6 位 Hex 颜色
 node skill/scripts/generate-icons.js generate \
   --icon "mdi:home" \
-  --color "#ba3329"   # 6 位
+  --color "#ba3329"   # 6 位完整格式
 
-# 或
+# 或简写
   --color "#f00"      # 3 位简写
 ```
 
@@ -698,21 +900,18 @@ ChromeExtensionIconsSkill/
 ├── 📄 README_EN.md                    # 英文文档
 ├── 📄 LICENSE                         # MIT 许可证
 ├── 📦 package.json                    # 项目配置
-├── 📦 package-lock.json               # 依赖锁定
 ├── 🎯 skill/                          # 核心代码目录
-│   ├── 📄 SKILL.md                   # Skill 集成文档
-│   ├── 📦 package.json               # Skill 依赖配置
+│   ├── 📄 SKILL.md                   # Claude Code Skill 定义
+│   ├── 📦 package.json               # 依赖配置
 │   ├── 📁 scripts/
 │   │   └── 💻 generate-icons.js      # 主脚本（~400 行）
 │   └── 📁 examples/
 │       └── 📄 usage.md               # 详细使用示例（10 个场景）
-├── 🔌 plugin/                         # 插件打包目录
-│   ├── 📦 package.json
-│   └── 📁 .claude-plugin/
-│       ├── 📄 plugin.json            # 插件元数据
-│       └── 📁 skills/                # Skill 符号链接
-└── 🧪 tests/
-    └── 📄 test-generate.sh           # 自动化测试脚本
+└── 🔌 plugin/                         # 插件打包目录
+    ├── 📦 package.json
+    └── 📁 .claude-plugin/
+        ├── 📄 plugin.json            # 插件元数据
+        └── 📁 skills/                # Skill 符号链接
 ```
 
 ---
@@ -734,7 +933,6 @@ ChromeExtensionIconsSkill/
 - 🐛 报告 Bug
 - 💡 提出新功能建议
 - 📝 改进文档
-- 🧪 添加测试用例
 - 🎨 优化代码
 - 🌍 翻译文档
 
@@ -743,7 +941,6 @@ ChromeExtensionIconsSkill/
 - 使用清晰的变量命名
 - 添加必要的注释（英文）
 - 遵循现有代码风格
-- 提交前运行测试：`bash tests/test-generate.sh`
 
 ---
 
@@ -795,6 +992,7 @@ ChromeExtensionIconsSkill/
 - [Chrome Extension 开发指南](https://developer.chrome.com/docs/extensions/)
 - [Chrome Extension Icons 规范](https://developer.chrome.com/docs/extensions/reference/manifest/icons)
 - [Manifest V3 文档](https://developer.chrome.com/docs/extensions/mv3/intro/)
+- [Claude Code Skills 文档](https://code.claude.com/docs/skills)
 
 ### 图标资源
 
@@ -819,6 +1017,7 @@ ChromeExtensionIconsSkill/
 - ✅ 本地 SVG 转换
 - ✅ 批量处理
 - ✅ 自动 manifest 更新
+- ✅ Claude Code Skill 集成
 
 ### v1.1.0 🔄 计划中
 
