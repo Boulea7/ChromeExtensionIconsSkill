@@ -276,11 +276,10 @@ git clone https://github.com/Boulea7/ChromeExtensionIconsSkill.git
 cd ChromeExtensionIconsSkill
 
 # 2. 安装依赖
-cd skill
 npm install
 
 # 3. 测试运行
-node scripts/generate-icons.js search "star"
+node skill/scripts/generate-icons.js search "star"
 ```
 
 #### 🎯 基础用法

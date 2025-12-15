@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Automated icon generation for Chrome browser extensions using Iconify and Sharp. Searches 275,000+ free icons, converts to PNG, and updates manifest.json automatically.",
   "author": {
-    "name": "",
+    "name": "Boulea7",
     "email": ""
   },
   "skills": [
@@ -25,9 +25,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "https://github.com/Boulea7/ChromeExtensionIconsSkill"
   },
-  "homepage": "",
+  "homepage": "https://github.com/Boulea7/ChromeExtensionIconsSkill#readme",
   "engines": {
     "claude-code": ">=1.0.0"
   }

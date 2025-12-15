@@ -69,7 +69,6 @@ git clone https://github.com/Boulea7/ChromeExtensionIconsSkill.git
 cd ChromeExtensionIconsSkill
 
 # Install dependencies
-cd skill
 npm install
 ```
 
