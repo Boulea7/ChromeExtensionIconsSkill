@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-audit --no-fund --replace-registry-host=always
+      - run: npm test --workspace skill
+      - name: Convert a local SVG and verify icons and manifest
+        run: |
+          work=$(mktemp -d)
+          echo '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40"><rect width="80" height="40" fill="#123456"/></svg>' > "$work/logo.svg"
+          echo '{"action":{"default_title":"Demo"}}' > "$work/manifest.json"
+          node skill/scripts/generate-icons.js convert --input "$work/logo.svg" \
+            --output "$work/icons" --manifest "$work/manifest.json"
+
+          node --input-type=module - "$work" <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import sharp from 'sharp';
+
+          const dir = process.argv[2];
+          const manifest = JSON.parse(readFileSync(`${dir}/manifest.json`, 'utf8'));
+          const sizes = [16, 32, 48, 128];
+          const icons = Object.fromEntries(sizes.map(n => [n, `icons/icon${n}.png`]));
+          assert.deepEqual(manifest.icons, icons);
+          assert.deepEqual(manifest.action.default_icon, icons);
+          assert.equal(manifest.action.default_title, 'Demo');
+
+          for (const size of sizes) {
+            const image = sharp(`${dir}/${icons[size]}`);
+            const { format, width, height } = await image.metadata();
+            assert.deepEqual([format, width, height], ['png', size, size]);
+            const alpha = await image.extractChannel('alpha').raw().toBuffer();
+            // A full-width 2:1 rectangle should occupy the middle half of each square.
+            for (let y = 0; y < size; y++) {
+              const expected = y >= size / 4 && y < 3 * size / 4 ? 255 : 0;
+              const row = alpha.subarray(y * size, (y + 1) * size);
+              assert.ok(row.every(a => a === expected), `Unexpected alpha at size ${size}, row ${y}`);
+            }
+          }
+          JS
